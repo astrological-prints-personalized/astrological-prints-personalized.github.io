@@ -690,11 +690,6 @@ ul { list-style: none; }
 .collection-preview picture {
   position: absolute;
   inset: 0;
-  display: none;
-}
-
-.collection-preview picture:has(.is-visible) {
-  display: block;
 }
 
 .collection-card__img {

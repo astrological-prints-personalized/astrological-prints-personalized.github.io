@@ -309,6 +309,8 @@ function initPaletteSwitch() {
         swatches.forEach(s => s.classList.remove('is-active'));
         swatch.classList.add('is-active');
 
+        const source = preview.querySelector('picture source');
+        if (source) source.srcset = '';
         img.src = swatch.dataset.img;
         img.classList.add('is-visible');
 
