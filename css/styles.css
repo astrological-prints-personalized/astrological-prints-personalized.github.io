@@ -22,8 +22,8 @@
   --soft-dark:    #6B5B4E;
 
   /* Dark Night palette */
-  --dark-bg:      #070B18;
-  --dark-mid:     #0F1629;
+  --dark-bg: #251543;
+  --dark-mid: #180f29;
   --dark-deep:    #1A2540;
   --dark-accent:  #2A3A6B;
   --dark-star:    #8B9DC3;
@@ -1400,7 +1400,7 @@ ul { list-style: none; }
 
 /* ===== FOOTER ===== */
 .footer {
-  background: var(--black);
+  background: var(--dark-bg);
   color: var(--white);
   padding: 5rem 2.5rem 2.5rem;
 }
