@@ -61,3 +61,17 @@ Each palette `<span>` carries `data-img="images/filename.png"` to control which 
 ### Scroll Reveal
 
 Add `data-reveal` to any element to opt into the fade-in-up animation. Sibling elements with `data-reveal` under the same parent get auto-staggered via `transitionDelay`.
+
+## SEO & Performance Lessons
+
+### LCP Image (mock_eclipse)
+- Uses `<picture>` with WebP `srcset` + JPEG fallback: `mock_eclipse_800.webp 800w, images/mock_eclipse.webp 1600w`
+- `<link rel="preload">` with `imagesrcset`/`imagesizes` in `<head>` for early fetch
+- `fetchpriority="high"` on the `<img>` tag
+- `width="800" height="1176"` on the `<img>` to prevent layout shift (matches 800w source aspect ratio)
+
+### Image guidelines
+- Always provide `width` and `height` on `<img>` tags matching the intrinsic size of the source file used in srcset
+- Displayed size ≠ intrinsic size: use the largest srcset candidate's dimensions
+- `sips` (macOS) can resize images but **cannot write WebP** — use Squoosh for WebP output
+- `sips --resampleWidth 800 input.png --out output.png` works for PNG/JPG
