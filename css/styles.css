@@ -882,7 +882,8 @@ ul { list-style: none; }
   transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
 }
 
-.product-frame svg { width: 100%; height: auto; display: block; }
+.product-frame svg,
+.product-frame img { width: 100%; height: auto; display: block; }
 
 .product-frame--1 { transform: translateY(24px); }
 .product-frame--3 { transform: translateY(12px); }

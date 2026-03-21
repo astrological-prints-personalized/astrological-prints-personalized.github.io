@@ -298,6 +298,12 @@ function initPaletteSwitch() {
     const img     = preview.querySelector('.collection-card__img');
     const swatches = palette.querySelectorAll('span[data-img]');
 
+    if (img.classList.contains('is-visible')) {
+      preview.querySelectorAll('canvas, svg, .chromatic-grid').forEach(el => {
+        el.style.visibility = 'hidden';
+      });
+    }
+
     swatches.forEach(swatch => {
       swatch.addEventListener('click', () => {
         swatches.forEach(s => s.classList.remove('is-active'));
