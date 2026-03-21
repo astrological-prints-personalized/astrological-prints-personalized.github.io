@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://astrological-prints-personalized.github.io/sitemap.xml
