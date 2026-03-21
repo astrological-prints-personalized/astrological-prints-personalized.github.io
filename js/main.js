@@ -322,8 +322,37 @@ function initPaletteSwitch() {
   });
 }
 
+/* ===== I18N ===== */
+async function initI18n() {
+  const isEn = window.location.pathname.startsWith('/en');
+  document.documentElement.lang = isEn ? 'en' : 'es';
+  if (!isEn) return;
+  try {
+    const t = await fetch('/i18n/en.json').then(r => r.json());
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const val = el.dataset.i18n.split('.').reduce((o, k) => o?.[k], t);
+      if (val) el.textContent = val;
+    });
+    if (t.meta) {
+      const setMeta = (sel, attr, key, val) => {
+        if (!val) return;
+        let el = document.querySelector(sel);
+        if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+        el.setAttribute('content', val);
+      };
+      if (t.meta.title) document.title = t.meta.title;
+      setMeta('meta[name="description"]',         'name',     'description',         t.meta.description);
+      setMeta('meta[property="og:title"]',        'property', 'og:title',            t.meta.og_title);
+      setMeta('meta[property="og:description"]',  'property', 'og:description',      t.meta.og_description);
+      setMeta('meta[name="twitter:title"]',       'name',     'twitter:title',       t.meta.twitter_title);
+      setMeta('meta[name="twitter:description"]', 'name',     'twitter:description', t.meta.twitter_description);
+    }
+  } catch (e) {}
+}
+
 /* ===== INIT ===== */
-document.addEventListener('DOMContentLoaded', () => {
+async function initAll() {
+  await initI18n();
   createHeroStars();
   initDarkCanvas();
   initNav();
@@ -335,4 +364,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initParallax();
   initChromatic();
   initPaletteSwitch();
-});
+}
+
+document.addEventListener('DOMContentLoaded', initAll);
