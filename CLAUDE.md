@@ -5,6 +5,7 @@
 - Every response must end with: `git commit -m "brief_summary_in_english"`
 - Do not use large explanatory comments unless requested
 - Before a complex task ask for 3 clarifying questions
+- For easy task ask for 1 clarifying question
 
 ## Project Overview
 

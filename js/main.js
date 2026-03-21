@@ -294,9 +294,9 @@ function initChromatic() {
 /* ===== PALETTE IMAGE SWITCH ===== */
 function initPaletteSwitch() {
   document.querySelectorAll('.collection-card__palette').forEach(palette => {
-    const preview = palette.closest('.collection-card__visual').querySelector('.collection-preview');
-    const img     = preview.querySelector('.collection-card__img');
-    const swatches = palette.querySelectorAll('span[data-img]');
+    const preview  = palette.closest('.collection-card__visual').querySelector('.collection-preview');
+    const img      = preview.querySelector('.collection-card__img');
+    const thumbs   = palette.querySelectorAll('img[data-img]');
 
     if (img.classList.contains('is-visible')) {
       preview.querySelectorAll('canvas, svg, .chromatic-grid').forEach(el => {
@@ -304,14 +304,14 @@ function initPaletteSwitch() {
       });
     }
 
-    swatches.forEach(swatch => {
-      swatch.addEventListener('click', () => {
-        swatches.forEach(s => s.classList.remove('is-active'));
-        swatch.classList.add('is-active');
+    thumbs.forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        thumbs.forEach(t => t.classList.remove('is-active'));
+        thumb.classList.add('is-active');
 
         const source = preview.querySelector('picture source');
         if (source) source.srcset = '';
-        img.src = swatch.dataset.img;
+        img.src = thumb.dataset.img;
         img.classList.add('is-visible');
 
         preview.querySelectorAll('canvas, svg, .chromatic-grid').forEach(el => {
