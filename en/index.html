@@ -19,7 +19,13 @@
     fetch('/')
       .then(r => r.text())
       .then(html => {
-        document.body.innerHTML = new DOMParser().parseFromString(html, 'text/html').body.innerHTML;
+        const fixed = html
+          .replace(/src="images\//g,      'src="/images/')
+          .replace(/srcset="images\//g,   'srcset="/images/')
+          .replace(/imagesrcset="images\//g, 'imagesrcset="/images/')
+          .replace(/data-img="images\//g, 'data-img="/images/')
+          .replace(/, images\//g,         ', /images/');
+        document.body.innerHTML = new DOMParser().parseFromString(fixed, 'text/html').body.innerHTML;
         const s = document.createElement('script');
         s.src = '/js/main.js';
         s.onload = () => initAll();
