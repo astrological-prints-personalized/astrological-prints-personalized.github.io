@@ -25,9 +25,13 @@
   <meta name="twitter:description" content="Carta natal personalizada basada en tu fecha, hora y lugar de nacimiento. Arte astral de alta resolución (300 DPI). Descarga digital en 24–48h. Ideal como regalo único.">
   <meta name="twitter:image"       content="https://astrological-prints-personalized.github.io/images/mock_eclipse.jpg">
 
+  <link rel="preload" as="image" href="images/mock_eclipse.webp" fetchpriority="high" type="image/webp">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap"></noscript>
   <link rel="stylesheet" href="css/styles.css">
 
   <!-- JSON-LD Structured Data -->
@@ -83,6 +87,7 @@
     ]
   }
   </script>
+  <meta name="google-site-verification" content="4taVz2i1HQ_kIupK6YZmHJDoVfLKZNdg7KYdHcTeYnc" />
 </head>
 <body>
 
@@ -327,7 +332,10 @@
               <text x="110" y="247" text-anchor="middle" fill="#C9A84C" font-size="8" font-family="Georgia, serif" font-style="italic" opacity="0.85">Eclipse Sol / Luna</text>
               <text x="110" y="263" text-anchor="middle" fill="#6A5A3A" font-size="7" font-family="Georgia, serif">&#9800; &#9801; &#9802; &#9803; &#9804; &#9805; &#9806; &#9807; &#9808; &#9809; &#9810; &#9811;</text>
             </svg>
-            <img class="collection-card__img is-visible" src="images/mock_eclipse.jpg" alt="Vista previa Eclipse" fetchpriority="high">
+            <picture>
+              <source srcset="images/mock_eclipse.webp" type="image/webp">
+              <img class="collection-card__img is-visible" src="images/mock_eclipse.jpg" alt="Vista previa Eclipse" fetchpriority="high" width="6000" height="8816">
+            </picture>
           </div>
           <div class="collection-card__palette">
             <span style="background:#E8D0A0" title="Negro Eclipse" data-img="images/mock_eclipse.jpg"></span>
@@ -381,7 +389,7 @@
                 <span>Sage</span>
               </div>
             </div>
-            <img class="collection-card__img" src="images/mock_cromatica.jpg" alt="Vista previa Cromática" loading="lazy">
+            <img class="collection-card__img" src="" alt="Vista previa Cromática" loading="lazy" width="6000" height="8816">
           </div>
           <div class="collection-card__palette">
             <span style="background:#C9A84C" title="Oro" data-img="images/gold.png"></span>
@@ -449,13 +457,13 @@
       <div class="what-you-get__visual" data-reveal>
         <div class="product-showcase">
           <div class="product-frame product-frame--1">
-            <img src="images/eclipse_light_mockup.png" alt="Carta natal personalizada estilo Eclipse claro con fondo cósmico" loading="lazy">
+            <img src="images/eclipse_light_mockup.png" alt="Carta natal personalizada estilo Eclipse claro con fondo cósmico" loading="lazy" width="772" height="772">
           </div>
           <div class="product-frame product-frame--2">
-            <img src="images/eclipse_dark_mockup.jpg" alt="Carta natal personalizada estilo Eclipse oscuro con fondo cósmico" loading="lazy">
+            <img src="images/eclipse_dark_mockup.jpg" alt="Carta natal personalizada estilo Eclipse oscuro con fondo cósmico" loading="lazy" width="794" height="794">
           </div>
           <div class="product-frame product-frame--3">
-            <img src="images/pink_mockup.png" alt="Carta natal personalizada estilo rosa" loading="lazy">
+            <img src="images/pink_mockup.png" alt="Carta natal personalizada estilo rosa" loading="lazy" width="564" height="564">
           </div>
         </div>
       </div>

@@ -687,6 +687,16 @@ ul { list-style: none; }
 }
 
 /* Preview image (shown on swatch click) */
+.collection-preview picture {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+
+.collection-preview picture:has(.is-visible) {
+  display: block;
+}
+
 .collection-card__img {
   position: absolute;
   inset: 0;
