@@ -320,6 +320,27 @@ function initChromatic() {
   });
 }
 
+/* ===== HERO CAROUSEL ===== */
+function initHeroCarousel() {
+  const slides = document.querySelectorAll('.mokup-slide');
+  if (slides.length < 2) return;
+  let current = 0;
+  let paused = false;
+
+  function goTo(index) {
+    slides[current].classList.remove('is-active');
+    current = (index + slides.length) % slides.length;
+    slides[current].classList.add('is-active');
+  }
+
+  const interval = setInterval(() => { if (!paused) goTo(current + 1); }, 4000);
+
+  const prev = document.querySelector('.carousel-btn--prev');
+  const next = document.querySelector('.carousel-btn--next');
+  if (prev) prev.addEventListener('click', () => { paused = true; goTo(current - 1); });
+  if (next) next.addEventListener('click', () => { paused = true; goTo(current + 1); });
+}
+
 /* ===== PALETTE IMAGE SWITCH ===== */
 function initPaletteSwitch() {
   document.querySelectorAll('.collection-card__palette').forEach(palette => {
@@ -386,6 +407,7 @@ async function initAll() {
   await initI18n();
   createHeroStars();
   createMeteors();
+  initHeroCarousel();
   initDarkCanvas();
   initNav();
   initHamburger();
