@@ -21,7 +21,7 @@
     "badge_delivery": "24–48h Delivery",
     "badge_sizes": "A3/A4/A5 Sizes",
     "btn_collections": "View Collections",
-    "btn_etsy": "Buy on Etsy ✦"
+    "btn_etsy": "I'm interested ✦"
   },
   "trust": {
     "official_store": "Official Etsy Store",
@@ -40,7 +40,7 @@
     "tag1": "Sun & Moon",
     "tag2": "Cosmic",
     "tag3": "Duality",
-    "cta": "Order on Etsy"
+    "cta": "I'm interested"
   },
   "chromatic": {
     "swatch1": "Gold / Black",
@@ -56,7 +56,7 @@
     "tag1": "9 variants",
     "tag2": "Vibrant",
     "tag3": "Versatile",
-    "cta": "Order on Etsy"
+    "cta": "I'm interested"
   },
   "wyg": {
     "eyebrow": "What You Get",
@@ -87,7 +87,7 @@
     "feat2": "One free revision included",
     "feat3": "PDF + PNG File · 300 DPI",
     "feat4": "Delivery in 24–48 working hours",
-    "cta": "Go to Etsy Store ✦",
+    "cta": "I'm interested ✦",
     "note": "Questions? DM us on Instagram"
   },
   "gift": {

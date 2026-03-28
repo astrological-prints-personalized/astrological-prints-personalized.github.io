@@ -21,7 +21,7 @@
     "badge_delivery": "Entrega 24–48h",
     "badge_sizes": "Tamaños A3/A4/A5",
     "btn_collections": "Ver colecciones",
-    "btn_etsy": "Comprar en Etsy ✦"
+    "btn_etsy": "Me interesa ✦"
   },
   "trust": {
     "official_store": "Tienda oficial en Etsy",
@@ -40,7 +40,7 @@
     "tag1": "Sol & Luna",
     "tag2": "Cósmico",
     "tag3": "Dualidad",
-    "cta": "Pedir en Etsy"
+    "cta": "Me interesa"
   },
   "chromatic": {
     "swatch1": "Oro / Negro",
@@ -56,7 +56,7 @@
     "tag1": "9 variantes",
     "tag2": "Vibrante",
     "tag3": "Versátil",
-    "cta": "Pedir en Etsy"
+    "cta": "Me interesa"
   },
   "wyg": {
     "eyebrow": "Lo que recibes",
@@ -87,7 +87,7 @@
     "feat2": "Una revisión gratuita incluida",
     "feat3": "Archivo PDF + PNG · 300 DPI",
     "feat4": "Entrega en 24–48h laborables",
-    "cta": "Ir a la tienda en Etsy ✦",
+    "cta": "Me interesa ✦",
     "note": "¿Dudas? Escríbenos al instagram"
   },
   "gift": {
@@ -110,7 +110,7 @@
     "tag_couple": "Pareja",
     "tag_friendship": "Amistad",
     "tag_deco": "Decoración del hogar",
-    "cta": "Pedir un regalo en Etsy ✦"
+    "cta": "Me interesa ✦"
   },
   "testimonials": {
     "eyebrow": "Lo que dicen",
