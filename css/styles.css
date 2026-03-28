@@ -159,6 +159,14 @@ ul { list-style: none; }
 .btn--primary:hover {
   background: var(--gray-800);
   border-color: var(--gray-800);
+}
+
+.hero .btn--primary:hover {
+  background: #C9A84C;
+  border-color: #C9A84C;
+  color: #0D0918;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(201,168,76,0.35);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(0,0,0,0.2);
 }
