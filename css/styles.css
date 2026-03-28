@@ -617,6 +617,9 @@ ul { list-style: none; }
 
 .collection-card--chromatic .collection-card__visual {
   background: var(--gray-50);
+  position: relative;
+  padding: 0;
+  overflow: hidden;
 }
 
 /* Collection previews */
@@ -655,8 +658,12 @@ ul { list-style: none; }
 }
 
 .collection-preview--chromatic {
-  width: 200px;
-  height: 256px;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* Chromatic grid */
@@ -707,7 +714,8 @@ ul { list-style: none; }
   border-radius: 2px;
 }
 
-.collection-card--eclipse .collection-card__img {
+.collection-card--eclipse .collection-card__img,
+.collection-card--chromatic .collection-card__img {
   object-fit: contain;
   object-position: center;
 }
@@ -716,9 +724,6 @@ ul { list-style: none; }
   display: block;
 }
 
-.collection-preview--chromatic {
-  position: relative;
-}
 
 /* Palette dots */
 .collection-card__palette {
@@ -761,8 +766,26 @@ ul { list-style: none; }
   transform: translateY(-3px);
 }
 
+.collection-card--chromatic .collection-card__palette {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  margin-top: 0;
+  padding: 2.5rem 1.25rem 1.5rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 55%, transparent 100%);
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+
+.collection-card--chromatic .collection-card__palette img {
+  width: 46px;
+  height: 65px;
+}
+
 .collection-card--chromatic .collection-card__palette img.is-active {
-  outline-color: var(--gray-800);
+  outline-color: rgba(255,255,255,0.9);
 }
 
 /* ===== LIGHTBOX ===== */
@@ -1631,12 +1654,14 @@ ul { list-style: none; }
     min-height: auto;
   }
 
-  .collection-card--eclipse .collection-card__visual {
+  .collection-card--eclipse .collection-card__visual,
+  .collection-card--chromatic .collection-card__visual {
     min-height: 420px;
   }
 
-  .collection-card--eclipse .collection-card__palette {
-    flex-wrap: nowrap;
+  .collection-card--eclipse .collection-card__palette,
+  .collection-card--chromatic .collection-card__palette {
+    flex-wrap: wrap;
     padding: 2rem 1rem 1.25rem;
   }
 
