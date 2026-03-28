@@ -1776,3 +1776,107 @@ ul { list-style: none; }
     font-size: var(--text-lg);
   }
 }
+
+/* ===== MAGIC UI — HERO ANIMATIONS ===== */
+
+/* 1. Meteors */
+@keyframes meteor-fall {
+  0%   { transform: rotate(-25deg) translateX(0);       opacity: 0; }
+  5%   { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: rotate(-25deg) translateX(-1100px); opacity: 0; }
+}
+
+.hero__meteor {
+  position: absolute;
+  width: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(to top,
+    rgba(255,255,255,0) 0%,
+    rgba(201,168,76,0.55) 40%,
+    rgba(255,255,255,0.9) 100%);
+  animation: meteor-fall linear infinite;
+  pointer-events: none;
+}
+
+/* 2. Shimmer button */
+@keyframes btn-shimmer {
+  0%        { left: -80%; }
+  55%, 100% { left: 160%; }
+}
+
+.btn--primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(255,255,255,0.14) 50%,
+    transparent 100%);
+  animation: btn-shimmer 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 3. Animated gradient eyebrow */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+.hero__eyebrow {
+  background: linear-gradient(90deg,
+    var(--dark-star) 0%,
+    #e8d5a3       30%,
+    #c4b5f4       60%,
+    var(--dark-star) 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 5s ease infinite;
+}
+
+/* 4. Mockup glow pulse — opacity-only animation (no repaint) */
+@keyframes mockup-glow {
+  0%, 100% { opacity: 0.18; }
+  50%       { opacity: 0.45; }
+}
+
+.mockup-scene::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at center,
+    rgba(201,168,76,0.5) 0%,
+    rgba(155,141,196,0.2) 50%,
+    transparent 70%);
+  opacity: 0.18;
+  z-index: -1;
+  animation: mockup-glow 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 5. Reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  .hero__meteor,
+  .btn--primary::before,
+  .mockup-scene::after {
+    animation: none;
+  }
+
+  .hero__eyebrow {
+    animation: none;
+    -webkit-text-fill-color: unset;
+    background: none;
+    color: var(--dark-star);
+  }
+}

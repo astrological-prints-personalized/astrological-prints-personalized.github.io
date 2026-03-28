@@ -65,6 +65,35 @@ function createHeroStars() {
   container.appendChild(fragment);
 }
 
+/* ===== MAGIC UI — METEORS ===== */
+function createMeteors() {
+  const container = document.querySelector('.hero__bg');
+  if (!container) return;
+
+  const fragment = document.createDocumentFragment();
+  const count = 12;
+
+  for (let i = 0; i < count; i++) {
+    const meteor = document.createElement('div');
+    meteor.className = 'hero__meteor';
+    const x        = 60 + Math.random() * 55;
+    const y        = Math.random() * 80;
+    const duration = (Math.random() * 4 + 3).toFixed(1);
+    const delay    = (Math.random() * 14).toFixed(1);
+    const length   = Math.floor(Math.random() * 80 + 60);
+    meteor.style.cssText = `
+      left: ${x}%;
+      top: ${y}%;
+      height: ${length}px;
+      animation-duration: ${duration}s;
+      animation-delay: -${delay}s;
+    `;
+    fragment.appendChild(meteor);
+  }
+
+  container.appendChild(fragment);
+}
+
 /* ===== DARK NIGHT CANVAS (animated stars) ===== */
 function initDarkCanvas() {
   const canvas = document.getElementById('starsCanvas');
@@ -356,6 +385,7 @@ async function initI18n() {
 async function initAll() {
   await initI18n();
   createHeroStars();
+  createMeteors();
   initDarkCanvas();
   initNav();
   initHamburger();
