@@ -319,6 +319,8 @@ function initPaletteSwitch() {
         });
       });
     });
+
+    if (thumbs.length) thumbs[0].click();
   });
 }
 
