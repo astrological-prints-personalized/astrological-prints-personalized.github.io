@@ -1963,3 +1963,214 @@ ul { list-style: none; }
     color: var(--dark-star);
   }
 }
+
+/* ===== BLOG POST ===== */
+.blog-post-hero {
+  background: var(--dark-bg);
+  padding: 140px 24px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-post-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, rgba(138, 43, 226, 0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.blog-post-hero__tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.blog-post-hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.22;
+  max-width: 720px;
+  margin: 0 auto 24px;
+  position: relative;
+}
+
+.blog-post-hero__meta {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--dark-star);
+  position: relative;
+}
+
+.blog-article {
+  background: var(--off-white);
+  padding: 72px 0 96px;
+}
+
+.blog-article__container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.blog-intro {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: 1.78;
+  color: var(--gray-800);
+  margin-bottom: 64px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.sign-section {
+  margin-bottom: 64px;
+  padding-bottom: 64px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.sign-section__header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.sign-section__symbol {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.sign-section__name {
+  font-family: var(--font-serif);
+  font-size: var(--text-3xl);
+  font-weight: 400;
+  color: var(--gray-800);
+}
+
+.sign-section__dates {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--gray-400);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  align-self: center;
+}
+
+.sign-section__body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.82;
+  color: var(--gray-600);
+}
+
+.sign-section__body p + p {
+  margin-top: 14px;
+}
+
+.sign-cta {
+  background: var(--dark-mid);
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-top: 28px;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.sign-cta__content { flex: 1; min-width: 0; }
+
+.sign-cta__image {
+  width: 140px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  align-self: stretch;
+}
+
+.sign-cta__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sign-cta__label {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.sign-cta__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+
+.sign-cta__text {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 1.72;
+  color: var(--dark-star);
+  margin-bottom: 20px;
+}
+
+.blog-conclusion {
+  background: var(--dark-bg);
+  border-radius: 16px;
+  padding: 56px 48px;
+  text-align: center;
+  margin-top: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-conclusion::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201, 168, 76, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.blog-conclusion__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.blog-conclusion__text {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.8;
+  color: var(--dark-star);
+  max-width: 540px;
+  margin: 0 auto 32px;
+  position: relative;
+}
+
+@media (max-width: 600px) {
+  .blog-post-hero { padding: 120px 20px 64px; }
+  .blog-conclusion { padding: 40px 24px; }
+  .sign-cta { padding: 24px 20px; flex-direction: column; }
+  .sign-cta__image { width: 100%; height: 180px; align-self: auto; }
+  .blog-article { padding: 48px 0 72px; }
+}
