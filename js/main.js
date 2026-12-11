@@ -364,6 +364,9 @@ function initPaletteSwitch() {
         img.src = thumb.dataset.img;
         img.classList.add('is-visible');
 
+        const cta = palette.closest('.collection-card').querySelector('.collection-card__info a.btn');
+        if (cta && thumb.dataset.listing) cta.href = thumb.dataset.listing;
+
         preview.querySelectorAll('canvas, svg, .chromatic-grid').forEach(el => {
           el.style.visibility = 'hidden';
         });
