@@ -2167,6 +2167,32 @@ ul { list-style: none; }
   position: relative;
 }
 
+.blog-list {
+  margin: 14px 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.blog-list li + li { margin-top: 10px; }
+
+.blog-subtitle {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--gray-800);
+  margin: 28px 0 8px;
+}
+
+.blog-subtitle:first-child { margin-top: 0; }
+
+.sign-section__body a,
+.sign-cta__text a,
+.blog-conclusion__text a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 600px) {
   .blog-post-hero { padding: 120px 20px 64px; }
   .blog-conclusion { padding: 40px 24px; }

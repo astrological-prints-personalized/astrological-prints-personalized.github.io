@@ -388,7 +388,8 @@ async function initI18n() {
       const val = el.dataset.i18n.split('.').reduce((o, k) => o?.[k], t);
       if (val) el.textContent = val;
     });
-    if (t.meta) {
+    const isEnHome = /^\/en\/?(index\.html)?$/.test(window.location.pathname);
+    if (t.meta && isEnHome) {
       const setMeta = (sel, attr, key, val) => {
         if (!val) return;
         let el = document.querySelector(sel);
