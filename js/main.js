@@ -342,6 +342,13 @@ function initHeroCarousel() {
 }
 
 /* ===== PALETTE IMAGE SWITCH ===== */
+function initLangSwitch() {
+  const lang = document.documentElement.lang;
+  document.querySelectorAll('.nav__lang a').forEach(a => {
+    a.classList.toggle('is-active', a.dataset.lang === lang);
+  });
+}
+
 function initPaletteSwitch() {
   document.querySelectorAll('.collection-card__palette').forEach(palette => {
     const preview  = palette.closest('.collection-card__visual').querySelector('.collection-preview');
@@ -382,6 +389,15 @@ async function initI18n() {
   const isEn = window.location.pathname.startsWith('/en');
   document.documentElement.lang = isEn ? 'en' : 'es';
   if (!isEn) return;
+  document.querySelectorAll('a[href^="https://www.etsy.com/es/"]').forEach(a => {
+    a.href = a.href.replace('etsy.com/es/', 'etsy.com/');
+  });
+  document.querySelectorAll('[data-listing]').forEach(el => {
+    el.dataset.listing = el.dataset.listing.replace('etsy.com/es/', 'etsy.com/');
+  });
+  document.querySelectorAll('a[href^="/blog/"]:not([data-lang])').forEach(a => {
+    a.setAttribute('href', '/en' + a.getAttribute('href'));
+  });
   try {
     const t = await fetch('/i18n/en.json').then(r => r.json());
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -422,6 +438,7 @@ async function initAll() {
   initParallax();
   initChromatic();
   initPaletteSwitch();
+  initLangSwitch();
 }
 
 document.addEventListener('DOMContentLoaded', initAll);

@@ -322,6 +322,29 @@ ul { list-style: none; }
   color: var(--white) !important;
 }
 
+.nav__lang {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--text-xs);
+  color: rgba(255,255,255,0.4);
+}
+
+.nav__lang a {
+  font-size: var(--text-xs) !important;
+  letter-spacing: 0.1em;
+  opacity: 0.55;
+}
+
+.nav__lang a.is-active {
+  opacity: 1;
+  font-weight: 500;
+}
+
+.nav.nav--scrolled .nav__lang {
+  color: var(--gray-300);
+}
+
 .nav.nav--scrolled .nav__cta:hover {
   background: var(--black) !important;
   border-color: var(--black) !important;
@@ -1550,7 +1573,7 @@ ul { list-style: none; }
   max-width: 1320px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.6fr repeat(3, 1fr);
+  grid-template-columns: 1.6fr repeat(4, 1fr);
   gap: 4rem;
   padding-bottom: 4rem;
   border-bottom: 1px solid rgba(255,255,255,0.07);
